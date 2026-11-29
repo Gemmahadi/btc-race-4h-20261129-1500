@@ -7,9 +7,10 @@
 //    a $100 round trip ~13 bps. Active trend-following (EMA cross, RSI/Bollinger,
 //    ADX momentum) loses $40-90 on the dev window: the window is four flat
 //    4-hour blocks, one -157 bps bleed and one +222 bps recovery.
-//  - The only robust edge in the data: a price 180+ bps below its 240-bar high
-//    bounces hard (forward 30-bar mean +41 bps, forward 60-bar +91 bps when the
-//    drawdown passes -200 bps). Everything else is noise around zero.
+//  - The only robust edge in the data: a price 200+ bps below its 240-bar high
+//    bounces hard (forward 30-bar mean +41 bps, forward 60-bar +91 bps once
+//    the drawdown passes -200 bps; the -150..-200 bps bucket shows no edge at
+//    all, so the threshold sits at 200, not 180). Everything else is noise.
 //  - So the core does ONE thing: it stays flat through chop and buys full size
 //    only on a deep drawdown that has started to turn up, then holds with a
 //    wide 250 bps trailing stop (no timeout: the recovery is the whole trade).
@@ -31,7 +32,7 @@ const MAX_SLIPPAGE_BPS = 150;
 const MIN_NOTIONAL = 100_000_000n; // $100 in raw USDC units
 
 // Core: deep-drawdown bounce.
-const DD_BPS = 180n; // buy when the close is this far below the 240-bar high
+const DD_BPS = 200n; // buy when the close is this far below the 240-bar high
 const TURN_BPS = 5n; // ... and the 10-bar return has turned up by at least this
 const TRAIL_BPS = 250n; // sell when the close is this far below the peak since entry
 const STOP_BPS = 150n; // sell when the close is this far under entry cost
